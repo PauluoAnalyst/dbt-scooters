@@ -21,6 +21,7 @@ SELECT
  	,distance as distance_m
  	,(price / 100.)::decimal(20,2) as price_rub
  	, case when distance > 0 and price = 0 then true else false end as is_free
- 	, started_at::date as date 
+ 	--, started_at::date as date
+	,{{ date_in_moscow('started_at') }} as "date" 
  FROM --scooters_raw.trips
     {{ source("scooters_raw", "trips") }}

@@ -5,7 +5,8 @@
 select
     t.*,
     u.sex,
-    extract(year from t.started_at::date) - extract(year from u.birth_date::date) as age
+    extract(year from t.started_at::date) - extract(year from u.birth_date::date) as age,
+    {{ updated_at() }}
 from
     {{ ref("trips_prep") }} as t
 left join

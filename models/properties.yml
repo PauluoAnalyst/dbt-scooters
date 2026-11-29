@@ -66,11 +66,13 @@ models:
     description: "Prepared trips enriched with users data"
     config:
       materialized: "incremental"
+      on_schema_change: "append_new_columns"
 
   - name: "events_clean"
     description: "User events without duplicates"
     config:
       materialized: "incremental"
+      on_schema_change: "append_new_columns"
 
   - name: "revenue_daily"
     description: "summary daily revenue"
@@ -85,6 +87,7 @@ models:
     description: "Number of simultaneous rides in time"
     config:
       materialized: "incremental"
+      on_schema_change: "append_new_columns"
 
   - name: "companies"
     description: "Scooter satistics by company"
@@ -104,3 +107,15 @@ models:
     description: "stat by age groups trips"
     config:
       materialized: "table"
+
+
+macros:
+  - name: "updated_at"
+    description: "Columns which represents timestamp of the last update"
+
+  - name: "date_in_moscow"
+    description: "Convert timestamptz to date in Europe/Moscow time zone"
+    arguments:
+      - name: "ts_col"
+        type: "string"
+        description: "Timestamp column in timestamptz format"
