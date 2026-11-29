@@ -66,7 +66,12 @@ models:
     description: "Prepared trips enriched with users data"
     config:
       materialized: "incremental"
-      on_schema_change: "append_new_columns"
+      on_schema_change: "append_new_columns"      
+      post-hook:
+        - "analyze dbt.trips_users"
+        - sql: "vacuum dbt.trips_users"
+          transaction: false
+      
 
   - name: "events_clean"
     description: "User events without duplicates"
@@ -75,15 +80,6 @@ models:
       incremental_strategy: "merge"
       unique_key: [ "user_id", "timestamp", "type_id" ]
       on_schema_change: "append_new_columns"
-
-  - name: "revenue_daily"
-    description: "summary daily revenue"
-    config:
-      materialized: "incremental"
-      incremental_strategy: "merge"
-      unique_key: [ "date" ]
-      on_schema_change: "append_new_columns"
-      full_refresh: false
 
   - name: "trips_concurrency"
     description: "Number of simultaneous rides in time"
@@ -134,3 +130,10 @@ macros:
       - name: "grid"
         type: "integer"
         description: "Size of grid hexagon"
+
+  - name: "create_role"
+    description: "Create role for users as dbt operation"
+    arguments:
+      - name: "name"
+        type: "string"
+        description: "Role name"

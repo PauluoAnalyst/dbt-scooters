@@ -26,3 +26,10 @@ models:
     # Config indicated by + and applies to all files under models/example/
     +materialized: "table"
     +on_schema_change: "append new columns"
+    finance:
+      +schema: "finance"
+      +grants:
+        select: [ "finance" ]
+
+on-run-end:
+    - "grant usage on schema finance to finance;"
