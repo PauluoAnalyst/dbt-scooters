@@ -59,6 +59,9 @@ models:
     description: "Daily trips statistics by user age"
     config:
       materialized: table
+    data_tests:
+      - unique:
+          column_name: "date::text || age::text"
 
   - name: "trips_age_daily_stat"
     description: "Aggregation of daily trips statistics by user age"
@@ -110,6 +113,11 @@ models:
 
   - name: "companies_trips"
     description: "Trip satistics by company"
+    columns:
+      - name: "company"
+        description: "Scooters manufacturing company"
+        data_tests:
+          - unique
 
   - name: "events_full"
     description: "full_events with name of event prepared for final analysis"
