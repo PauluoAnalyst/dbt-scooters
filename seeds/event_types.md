@@ -1,6 +1,6 @@
 {% docs event_types %}
 
-Table provides a mapping between unique event type identifiers (`type_id`) and their descriptive names (`type`). It is essential for converting numerical codes from user activity logs into readable descriptions for analysis of user interactions with application features.
+Table provides a mapping between unique event type identifiers (`type_id`) and their descriptive names (`type`). It is essential for converting numerical codes from user activity logs into readable descriptions for analysis of user interactions with application features. okay tst.
 
 The table is crucial for analytics and reporting, allowing for the decoding of event identifiers in user activity datasets. By joining with event logs, it facilitates intuitive reporting and dashboarding of user interactions. The mapping enables effective segmentation and analysis of user activities, such as:
 
