@@ -1,12 +1,12 @@
 dbt_scooters:
   outputs:
     dev:
-      dbname: dbt_scooters
-      host: db-stand.inzhenerka-cloud.com
+      dbname: dbt_scooters_dlxv
+      host: dpg-dces1ra9lscs73es1qvg-a.frankfurt-postgres.render.com
       pass: "{{ env_var('DBT_ENV_SECRET_PASSWORD') }}"
       port: 5432
-      schema: dbt_dev
+      schema: dbt
       threads: 4
       type: postgres
-      user: dbtuser
+      user: admin
   target: dev
