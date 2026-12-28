@@ -8,4 +8,7 @@ packages:
   - name: dbt_expectations
     package: metaplane/dbt_expectations
     version: 0.10.9
-sha1_hash: 88a97dce30ea4ef44d50aca2df442ef1ff503e71
+  - name: dbt_product_analytics
+    package: mjirv/dbt_product_analytics
+    version: 0.3.1
+sha1_hash: b509c0148a6fc9e29b5f36591c5f09ce6d42f2e5
