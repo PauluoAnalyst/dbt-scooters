@@ -43,10 +43,14 @@ sources:
         description: "Raw user events with duplicates"
 
 models:
-  - name: trips_prep
-    description: "prepared view for analysis"
+  - name: "trips_prep"
+    description: "Trips prepared for analysis"
     config:
-      materialized: view
+      materialized: "view"
+    data_tests:
+      - row_count_equal:
+          arguments:
+            compare_model: "source('scooters_raw', 'trips')"
 
   - name: trips_stat_daily
     description: "Overall trips statistics per day"
@@ -135,15 +139,20 @@ models:
       materialized: "table"
 
   - name: "sex_age_pivot"
-    description: "Trips per age pivoted by sex"
+    description: "Trips per age grouped by sex"
     data_tests:
       - unique_key:
-          columns: [ "age" ]
+          arguments:
+            columns: [ "age" ]
+      - dbt_expectations.expect_table_column_count_to_equal:
+          arguments:
+            value: 3
     columns:
       - name: "age"
         description: "Numerical age of user"
         data_tests:
           - "dbt_utils.not_constant"
+    
 
 
 macros:
